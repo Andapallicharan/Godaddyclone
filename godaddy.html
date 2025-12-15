@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <svg style="display:none;">
+  <symbol id="svg-container-cart" viewBox="0 0 24 24">
+    <path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.45a1 1 0 0 0 .9 1.46h10v-2h-9.42l.93-1.68h6.49a1 1 0 0 0 .9-.55l3-6A1 1 0 0 0 20 4H7zm0 16a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+  </symbol>
+</svg>
+    <style>
+        ::-webkit-scrollbar{
+            display: none;
+        }
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            width: 100vw;
+            height: 100vh;
+        }
+        .contact>button{
+            bottom: 30px;
+            position: fixed;
+            right: 20px;
+            width: 120px;
+            height: 50px;
+            background-color: #fff;
+            border: 5px solid aquamarine;
+            border-radius: 50px;
+        }
+        header>nav{
+            width: 100%;
+            height: 10%;
+            display: flex;
+        }
+        .left{
+            width: 70%;
+            height: 50px;
+            color: white;
+            background-color: #2a2727;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .right{
+             width: 30%;
+            height: 50px;
+            color: white;
+            background-color: #2a2727;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+        .child{
+            margin: 10px;
+            padding: 8px;
+            font-family: 'gdsherpa', "gdsherpaVF4 fallback", Helvetica, Arial, sans-serif;
+        }
+        .child:hover{
+            background-color: #999;
+            border-radius: 5px;
+        }
+        .logo>span>svg{
+            width: 120px;
+            height: 35px;
+            padding: 5px;
+            color: #d4dbe0;
+        }
+        .logo>span{
+            width: 100px;
+            height: 100%;
+        }
+        .logo svg>path{
+            fill: currentColor;
+        }
+        .topnav-counry{
+            left: -10px;
+            font-size: 10px;
+        }
+        
+        .uxicon svg path{
+            fill: currentColor;
+            width: 15px;
+            height: 15px;
+        }
+        .savings{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            height: 60px;
+            background-color: rgb(144, 209, 225);
+        }
+        .savings>span>button{
+            height: 50px;
+            width: 120px;
+            background-color: black;
+            color: white;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .savings>span>button:hover{
+            height: 53px;
+            width: 122px;
+        }
+        .search{
+            width: 100%;
+            height: 100px;
+            background-color: rgb(0,0,0,0.05);
+            border-radius: 10px;
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+        }
+        .input{
+            display: flex;
+            height: 85px;
+            width: 80%;
+            border: 2px solid black;
+            padding: 10px;
+            gap: 15px;
+            border-radius: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+        .input>div>svg{
+            height: 14px;
+            width: 14px;
+        }
+        .input>div>input{
+            width: 980px;
+            height: 78px;
+            border-radius: 10px;
+            padding: 8px 176px 8px 56px;
+            font-size: 20px;
+            font-weight: 800;
+            border: none;
+            outline: none;
+        }
+        .input>div>button{
+            margin: 0 8px 0 0;
+            padding: 8px 12px;
+            width: 160px;
+            height: 70px;
+            border-radius: 10px;
+            background-color: #09757A;
+            color: white;
+            font-size: 14px;
+        }
+        .ad>div>span>img{
+            height: 50px;
+            width: 80px;
+            padding: 10px;
+        }
+        .ad>div{
+            display: flex;
+            gap: 5px;
+        }
+         .ad:hover{
+            background-color: #fff;
+            border: 2px solid grey;
+        }
+        .ad{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+           padding: 10px 16px;
+           height: 80px;
+           width: 250px;
+        }
+         .ad:last-child{
+            display: flex;
+            flex-direction: column;
+            font-size: 10px;
+         }
+        .ad>div>span>h1:hover{
+            color:#09757A;
+        }
+        video-wrapper{
+            width: 100%;
+            position: relative;
+  height: 50vh;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid black;
+}
+.video-wrapper video{
+width: 100%;
+
+  height: 50%;
+  object-fit: cover;
+}
+
+.video-text{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  margin: 20px;
+}
+
+.video-text h4{
+  font-size: 2rem;
+  margin: 20px 0;
+}
+
+.video-text p,
+.video-text pre{
+  font-size: 1rem;
+}
+    .container{
+        width: 80%;
+        height: 80px;
+        background-color: #fff;
+        color: black;
+    }
+    .container>div>h1{
+        background-color: aquamarine;
+        font-size: 12px;
+    }
+    .container>div>p{
+        font-size: 10px;
+    }
+    .container{
+        display: flex;
+        align-items: center;
+        justify-content:space-evenly;
+        gap: 20px;
+    }
+    .container>div>button{
+        background-color: black;
+        width: 120px;
+        height: 60px;
+        padding: 5px;
+        border-radius: 10px;
+        color: white
+    }
+    .rating div{
+        display: flex;
+        height: 10px;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        padding: 100px;
+    }
+    .pl-r1ekg51n .trustpilot-star {
+        font-size: 10px;
+        height: 15px;
+        width: 20px;
+    }
+    .trustpilot{
+        padding-top: 55px;
+        height: 80px;
+        width: 80px;
+    }
+    .btns{
+        width: 100%;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+    .btns>div>button:not(.frstbtn){
+        width: 150px;
+        height: 50px;
+        border-radius: 20px;
+        padding: 5px;
+        font-size: 12px;
+        font-weight: 800;
+        color: black;
+    }
+    .btns div button:hover{
+        border: 5px solid black;
+    }
+    .frstbtn{
+        background-color: rgb(48,47,47);
+        width: 150px;
+        height: 50px;
+        border-radius: 20px;
+        padding: 5px;
+        font-size: 12px;
+        color: white;
+        font-weight: 800;
+
+    }
+    .promos{
+        width: 100%;
+        height: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+       margin: 50px 0 50px 0;
+       overflow: hidden;
+    }
+    .promo{
+        width: 35%;
+        height: 50%;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+       
+    }
+    .promo>img{
+        width: 530px;
+        height: 530px;
+        border-radius: 10px;
+    }
+    .text{
+        display: flex;
+        flex-direction: column;
+        font-size: 12px;
+        gap: 10px;
+        position: absolute;
+        top: 70%;
+        padding: 10px;
+    }
+    .btn{
+        width: 120px;
+        height: 50px;
+        background-color: rgb(48, 47, 47);
+        padding: 5px;
+        border-radius: 10px;
+        font-weight: 500;
+        font-size: 10px;
+        color: white;
+    }
+
+    .imghvr{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .mainimg{
+        width: 1300px;
+        padding: 5px;
+        height: 500px;
+        border-radius: 10px;
+        border: 2px solid black;
+        background-size: cover;
+        background-position: center;
+        background-image: url("https://img1.wsimg.com/cdnassets/transform/305e0fdd-0043-42cd-851e-5a6a00df7576/intl-img-bl-prod-feature-engage-with-marketing-desktop");
+        transition: 0.4s ease-in-out;
+       
+    }
+    .texts{
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+        
+    }
+    .texts>div{
+        height: 250px;
+        width: 400px;
+        font-size: 18px;
+        font-weight: 500;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 15px;
+        gap: 10px;
+    }
+    .texts>div:hover{
+        background-color: rgb(0,0,0,0.1);
+        
+    }
+    .imgs1:hover ~ .mainimg,
+    .imgs2:hover ~ .mainimg,
+    .imgs3:hover ~ .mainimg {
+        z-index: 2;
+    }
+
+.imgs1:hover ~ .box .mainimg{
+    background-image: url("https://img1.wsimg.com/cdnassets/transform/475af367-8a35-4d15-a838-37d8114ea080/intl-img-bl-prod-feature-get-online-fast-desktop");
+   
+}
+
+.imgs2:hover ~ .box .mainimg{
+    background-image: url("https://img1.wsimg.com/cdnassets/transform/589acd99-ccfd-439a-88cb-1b5d7ee5f99f/intl-img-bl-prod-feature-build-trust-desktop");
+}
+
+.imgs3:hover ~ .box .mainimg{
+    background-image: url("https://img1.wsimg.com/cdnassets/transform/305e0fdd-0043-42cd-851e-5a6a00df7576/intl-img-bl-prod-feature-engage-with-marketing-desktop");
+}
+
+.bttn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.bttn>button{
+    width: 200px;
+    height: 60px;
+    background-color: rgb(48,47,47);
+    border-radius: 10px;
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+}
+.bttn>button:hover::after{
+    content: '-->';
+}
+.marque{
+    width: 100%;
+    height: 100px;
+    background-color: aqua;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-evenly;
+}
+marquee{
+    display: flex;
+}
+.foot{
+    display: flex;
+    background-color: rgb(48,47,47);
+    width: 100%;
+    height: 400px;
+    color: white;
+    align-items: start;
+    justify-content: space-evenly;
+    padding: 30px;
+}
+.foot>h1,.foot>p{
+    padding: 15px;
+    font-size: 13px;
+    font-weight: 800;
+}
+.childs{
+    display: none;
+    flex-direction: column;
+    width: 100px;
+    height: 100px;
+    background-color: #fff;
+    color: red;
+    position: relative;
+    list-style: none;
+}
+.lists:hover .childs{
+    display: flex;
+    position: absolute;
+    
+}
+ option{
+    border: none;
+    outline: none;
+ }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="left">
+                <div class="logo">
+                    <span>
+                        <svg viewBox="0 0 163 34" xmlns="http://www.w3.org/2000/svg"><path d="M32.937 1.554c-3.968-2.48-9.193-1.89-13.852 1.039C14.44-.335 9.213-.925 5.25 1.553c-6.27 3.919-7.032 14.01-1.701 22.54 3.93 6.289 10.074 9.974 15.544 9.906 5.47.068 11.615-3.617 15.545-9.906 5.324-8.53 4.568-18.621-1.701-22.54zM6.43 22.292a20.436 20.436 0 0 1-2.46-5.632 16.104 16.104 0 0 1-.534-5.31c.238-3.153 1.521-5.608 3.612-6.914s4.855-1.385 7.8-.217c.441.177.878.38 1.312.606a24.092 24.092 0 0 0-4.228 5.08C8.697 15.086 7.71 20.849 8.84 25.444a20.912 20.912 0 0 1-2.408-3.151H6.43zm27.786-5.634a20.484 20.484 0 0 1-2.46 5.632 21.103 21.103 0 0 1-2.408 3.158c1.01-4.12.324-9.165-2.153-13.897a.624.624 0 0 0-.895-.243l-7.72 4.823a.629.629 0 0 0-.2.87l1.133 1.81a.632.632 0 0 0 .869.2l5.004-3.125c.162.486.324.97.445 1.457.472 1.725.653 3.518.536 5.303-.238 3.15-1.521 5.606-3.612 6.914a7.061 7.061 0 0 1-3.579 1.036h-.16a7.051 7.051 0 0 1-3.578-1.036c-2.093-1.308-3.376-3.763-3.614-6.914a16.143 16.143 0 0 1 .534-5.31 21.015 21.015 0 0 1 6.444-10.314 16.136 16.136 0 0 1 4.532-2.806c2.936-1.168 5.705-1.09 7.797.217 2.093 1.308 3.375 3.76 3.613 6.914a16.145 16.145 0 0 1-.528 5.31zm39.848-3.766c-4.06 0-7.34 3.169-7.34 7.2 0 4.004 3.28 7.12 7.34 7.12 4.086 0 7.366-3.111 7.366-7.12 0-4.03-3.275-7.2-7.366-7.2zm0 10.557c-1.871 0-3.295-1.513-3.295-3.384s1.424-3.407 3.295-3.407c1.898 0 3.322 1.54 3.322 3.412 0 1.87-1.424 3.385-3.322 3.385v-.006zM90.583 7.362h-7.468a.6.6 0 0 0-.61.612v18.208a.607.607 0 0 0 .61.648h7.468c5.977 0 10.13-3.975 10.13-9.758 0-5.818-4.153-9.71-10.13-9.71zm.177 15.622h-4.087V11.198h4.087c3.308 0 5.588 2.474 5.588 5.866 0 3.336-2.28 5.92-5.588 5.92zm24.82-9.7h-2.809a.63.63 0 0 0-.582.612v.833c-.64-1.057-2.085-1.835-3.884-1.835-3.503 0-6.783 2.75-6.783 7.145 0 4.37 3.251 7.17 6.755 7.17 1.806 0 3.28-.776 3.92-1.833v.86a.585.585 0 0 0 .582.586h2.808a.575.575 0 0 0 .543-.36.564.564 0 0 0 .041-.225V13.896a.595.595 0 0 0-.591-.612zm-6.533 10.196c-1.86 0-3.256-1.43-3.256-3.412s1.397-3.41 3.256-3.41c1.86 0 3.257 1.426 3.257 3.408s-1.395 3.412-3.257 3.412v.002zm22.294-16.118h-2.808a.588.588 0 0 0-.561.355.598.598 0 0 0-.049.229v6.728c-.648-1.002-2.114-1.78-3.948-1.78-3.476 0-6.7 2.75-6.7 7.145 0 4.37 3.252 7.17 6.755 7.17 1.806 0 3.17-.776 3.92-1.833v.86c0 .323.261.584.583.586h2.808a.571.571 0 0 0 .584-.585V7.95a.569.569 0 0 0-.357-.547.573.573 0 0 0-.227-.041zm-6.532 16.152c-1.852 0-3.237-1.444-3.237-3.448s1.39-3.447 3.237-3.447c1.846 0 3.237 1.444 3.237 3.447s-1.384 3.448-3.237 3.448zm22.29-16.152h-2.803a.597.597 0 0 0-.562.355.581.581 0 0 0-.05.229v6.728c-.64-1.002-2.114-1.78-3.947-1.78-3.477 0-6.7 2.75-6.7 7.145 0 4.37 3.253 7.17 6.755 7.17 1.807 0 3.168-.776 3.92-1.833v.86a.586.586 0 0 0 .584.586h2.803a.571.571 0 0 0 .542-.36.564.564 0 0 0 .04-.225V7.95a.567.567 0 0 0-.582-.588zm-6.532 16.152c-1.853 0-3.237-1.444-3.237-3.448s1.39-3.447 3.237-3.447c1.846 0 3.237 1.444 3.237 3.447s-1.38 3.448-3.232 3.448h-.005zm21.906-9.283-4.19 14.37c-.809 2.556-2.613 4.086-5.421 4.086-1.277 0-2.44-.261-3.35-.782-.531-.303-.971-.58-.971-1.023 0-.275.089-.417.25-.675l.832-1.246c.235-.348.408-.461.66-.461a.96.96 0 0 1 .554.192c.523.339 1.008.63 1.748.63.864 0 1.524-.277 1.88-1.306l.36-1.193h-1.696c-.418 0-.648-.25-.751-.584l-3.75-12.008c-.14-.473-.011-.946.683-.946h2.954c.36 0 .613.123.771.64l2.77 9.67 2.589-9.67c.082-.334.306-.64.75-.64h2.802c.552-.001.719.387.526.946zm-96.806 4.274v7.676a.625.625 0 0 1-.635.634h-2.317a.622.622 0 0 1-.634-.634v-2.015c-1.472 1.858-4.03 3.028-6.924 3.028-5.434 0-9.681-4.088-9.681-9.908 0-6.048 4.585-10.217 10.377-10.217 4.276 0 7.694 1.839 9.212 5.537a.842.842 0 0 1 .07.309c0 .175-.116.307-.486.435l-2.706 1.042a.694.694 0 0 1-.511.009.783.783 0 0 1-.324-.371c-.971-1.847-2.7-3.1-5.36-3.1-3.45 0-5.922 2.694-5.922 6.188 0 3.387 2.104 6.172 6.02 6.172 2.06 0 3.703-.97 4.469-2.037H57.87a.625.625 0 0 1-.634-.635v-2.086a.626.626 0 0 1 .634-.634h7.161a.602.602 0 0 1 .587.367.6.6 0 0 1 .049.24z"></path></svg>
+                    </span>
+                    <span class="topnav-country">India</span>
+                </div>
+                <div class="child">
+                    <ul class="lists">
+                        <li class="list">Domains</li>
+                        <div class="childs">
+                        <li>1</li>
+                        <li>2</li>
+                        <li>3</li>
+                        <li>4</li>
+                        <li>5</li>
+                        </div>
+                    </ul>
+                </div>
+                
+                <div class="child">Websites</div>
+                <div class="child">Hosting</div>
+                <div class="child">Email</div>
+                <div class="child">Security</div>
+                <div class="child">Market</div>
+                <div class="child">GoDaddy Airo<sup>@</sup></div>
+                <div class="child">Pricing</div>
+            </div>
+            <div class="right">
+                <div class="child">Contact Us</div>
+                <div class="child">Help</div>
+                <div class="child">Sign in</div>
+                <div class="uxicon">
+  <span>
+    <svg height="30" width="30" role="presentation">
+      <use fill="currentColor" xlink:href="#svg-container-cart"></use>
+    </svg>
+  </span>
+</div>
+
+            </div>
+        </nav>
+        <div class="savings">
+        <span style="background-color: rgba(0, 255, 255, 0.647);width: 290px;height: 16px;font-size: 12px;padding: 3px;">
+            END OF YEAR SAVINGS - NEW CUSTOMERS ONLY
+        </span>
+        <span>
+            <h3>Save 60%|1299.00 for .in or .co.in</h3>
+            <p>Limited time offer. 1-Year Term</p>
+        </span>
+        <span>
+            <button>Start Saving</button>
+        </span>
+    </div>
+    </header>
+    <main>
+        <div class="search">
+            <div class="input">
+                    <div><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" focusable="false" aria-hidden="true" style="pointer-events: none; display: inherit; width: 100%; height: 100%;"><path d="M11 2a9 9 0 105.641 16.01.966.966 0 00.152.197l3.5 3.5a1 1 0 101.414-1.414l-3.5-3.5a1 1 0 00-.197-.153A8.96 8.96 0 0020 11a9 9 0 00-9-9Zm0 2a7 7 0 110 14 7 7 0 010-14Z"></path></svg>
+                    </div>
+                     <div>
+                        <input type="text" name="" id="" placeholder="Type the domain you want"></input>
+                     </div>
+                      <div>
+                          <button>Search Domino</button>
+                      </div>
+            </div>
+            <div class="ad">
+                <div>
+                     <span><img data-cy="image" alt="img-icon-bug-tld-health" height="60" width="120" src="https://img1.wsimg.com/cdnassets/transform/7f53f448-419b-487c-8087-c9309210c7a2/img-icon-bug-tld-health"></span>
+                <span>
+                    <h1>$11280.30*/1st-yr</h1>
+                    <p>Thrive Online with .health</p>
+                </span>
+                </div>
+            </div>
+        </div>
+        <div class="video-wrapper">
+            <video autoplay loop muted playsinline poster="https://img1.wsimg.com/cdnassets/transform/535b3177-615d-4925-944f-2a7a52c40509/motion-marquee-sb-desktop-poster-test">
+              <source src="https://img1.wsimg.com/cdnassets/m/23e3a616b75358c1/original/motion-marquee-sb-desktop-opt-test.webm" type="video/webm">
+              <source src="https://img1.wsimg.com/cdnassets/m/459564bc427ccea6/original/motion-marquee-sb-desktop-test.mp4" type="video/mp4">
+            </video>
+
+            <div class="video-text">
+              <h4>GODADDY_AIRO_</h4>
+              <h1>Get a .com for only ₹ 999.00*/1st yr — includes Airo™</h1>
+              <p>1-year purchase required. Additional years ₹ 1,499.00</p>
+              <pre>WALTON GOGGINS
+ACTOR / BUSINESS OWNER
+
+              </pre>
+                <div class="container">
+                    <div>
+                        <h1>GoDaddyAiro</h1>
+                        <p>.com Domains</p>
+                    </div>
+                    <div>
+                        <span>
+                            <h2>$999.00*/1st yr</h2>
+                            <p>1st year purchase required.</p>
+                        </span>
+                    </div>
+                    <div>
+                        <button>Find Your own -></button>
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="rating">
+                <div>
+                <h1>Our customers say <data-cy="rating" class="pl-r1ekg51n"><svg xmlns="http://www.w3.org/2000/svg" class="trustpilot-star" viewBox="0 0 18 18" fill="none"><path d="M18.0002 0H9.00537V18.0001H18.0002V0Z" fill="#00B67B"></path><path d="M9.00524 0H0V18.0001H9.00524V0Z" fill="#00B67B"></path><path d="M9.00575 12.1358L11.7397 11.4366L12.8771 14.9636L9.00575 12.1358ZM15.2666 7.57576H10.4771L9.00575 3.03662L7.56575 7.56533H2.70312L6.60575 10.3723L5.12401 14.8697L9.01619 12.0627L11.4162 10.3306L15.298 7.56533L15.2666 7.57576Z" fill="#fff"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="trustpilot-star" viewBox="0 0 18 18" fill="none"><path d="M18.0002 0H9.00537V18.0001H18.0002V0Z" fill="#00B67B"></path><path d="M9.00524 0H0V18.0001H9.00524V0Z" fill="#00B67B"></path><path d="M9.00575 12.1358L11.7397 11.4366L12.8771 14.9636L9.00575 12.1358ZM15.2666 7.57576H10.4771L9.00575 3.03662L7.56575 7.56533H2.70312L6.60575 10.3723L5.12401 14.8697L9.01619 12.0627L11.4162 10.3306L15.298 7.56533L15.2666 7.57576Z" fill="#fff"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="trustpilot-star" viewBox="0 0 18 18" fill="none"><path d="M18.0002 0H9.00537V18.0001H18.0002V0Z" fill="#00B67B"></path><path d="M9.00524 0H0V18.0001H9.00524V0Z" fill="#00B67B"></path><path d="M9.00575 12.1358L11.7397 11.4366L12.8771 14.9636L9.00575 12.1358ZM15.2666 7.57576H10.4771L9.00575 3.03662L7.56575 7.56533H2.70312L6.60575 10.3723L5.12401 14.8697L9.01619 12.0627L11.4162 10.3306L15.298 7.56533L15.2666 7.57576Z" fill="#fff"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="trustpilot-star" viewBox="0 0 18 18" fill="none"><path d="M18.0002 0H9.00537V18.0001H18.0002V0Z" fill="#00B67B"></path><path d="M9.00524 0H0V18.0001H9.00524V0Z" fill="#00B67B"></path><path d="M9.00575 12.1358L11.7397 11.4366L12.8771 14.9636L9.00575 12.1358ZM15.2666 7.57576H10.4771L9.00575 3.03662L7.56575 7.56533H2.70312L6.60575 10.3723L5.12401 14.8697L9.01619 12.0627L11.4162 10.3306L15.298 7.56533L15.2666 7.57576Z" fill="#fff"></path></svg><svg xmlns="http://www.w3.org/2000/svg" class="trustpilot-star" viewBox="0 0 18 18" fill="none"><path d="M18.0002 0H9.00537V18.0001H18.0002V0Z" fill="#DCDCE6"></path><path d="M9.00524 0H0V18.0001H9.00524V0Z" fill="#00B67B"></path><path d="M9.00575 12.1358L11.7397 11.4366L12.8771 14.9636L9.00575 12.1358ZM15.2666 7.57576H10.4771L9.00575 3.03662L7.56575 7.56533H2.70312L6.60575 10.3723L5.12401 14.8697L9.01619 12.0627L11.4162 10.3306L15.298 7.56533L15.2666 7.57576Z" fill="#fff"></path></svg> Excellent 4.5 out of 5 stars based on 127,036 reviews <path><img data-cy="image" alt="trustpilot logo" class="trustpilot" height="40" width="40" src="https://img1.wsimg.com/cdn/Image/All/FOS-Intl/1/en-US/c7dd1440-ea5e-40dd-a37d-c72377759e96/trustpilot-logo.svg"></path></h1></div> 
+            </div>
+            <div class="btns">
+                <diV><button class="frstbtn">Domains</button></diV>
+                <diV><button>Recommended</button></diV>
+                <diV><button>Wordpress & Security</button></diV>
+            </div>
+            <div class="promos">
+                <div class="promo">
+                 <img src=" https://img1.wsimg.com/cdnassets/transform/d009a724-178c-43f1-b028-294f2c99897e/intl-bl-ptc-domains-large-landscape" alt="">
+                  <div class="text">
+                    <h1>Domains</h1>
+                    <p>Get Started with perfect domain which comes with free domain privacy and protection.</p>
+                    <button class="btn">Search Domains</button>
+                  </div>
+                </div>
+                <div class="promo">
+                    <img src="https://img1.wsimg.com/cdnassets/transform/466be695-f1e2-4f85-9d3f-991b9ae65fc2/img-hp-recore-co-large-landscape" alt="">
+                    <div class="text">
+                    <h1>.co for $ 1,299.00/1st year</h1>
+                    <p>Ensure your company and website stand out with a .co domain.</p>
+                    <p>1-year purchase required. Additional year(s) ₹ 3,499.00.</p>
+
+                    <button class="btn">Find Your Domain</button>
+                  </div>
+                </div>
+               
+            </div>
+            <div class="imghvr">
+                <div class="box">
+                     <div class="mainimg"></div>
+                </div>
+                
+                <div class="texts">
+                    <div class="imgs1">
+                        <h1>Get online fast. No design skills needed.</h1> 
+                    <p>Build your site in minutes. Choose from 100s of beautiful, mobile-friendly templates with our Website Builder, many with ecommerce features.</p>
+                    </div>
+                    <div class="imgs2">
+                        <h1>Build trust with email that matches your domain.</h1>
+                    <p>Help boost your credibility with customers with free Professional Email that’s identical to your domain name.</p>
+                    </div>
+                    <div class="imgs3">
+                        <h1>Engage with marketing tools.</h1>
+                    <p>Help your audience find you with built-in SEO and promote your business with social media and email marketing tools.</p>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="bttn"><button>Start for free </button></div>
+            <div class="marque">
+                <marquee behavior="scroll" direction="left" loop scrollamount="20" >
+                    <div>
+                        <b> WEBSITES THAT WRITE THEMSELVES </b>
+                    </div>
+                    <div>
+                        <p> Social Made .</p>
+                    </div>
+                    <div>
+                        <p>Simple TRUSTED WORLDWIDE</p>
+                    </div>
+                    <div>
+                        <p>GoDaddy is a great business partner</p>
+                    </div>
+                    <div>
+                        <p>GROW YOUR OWN BUSINESS WEBSITES THAT WRITE THEMSELVES</p>
+                    </div>
+                </marquee>
+            </div>
+            </main>
+            <footer>
+                <div class="foot">
+                    
+                     <div>
+                        <h1>About GoDaddy</h1>
+                            <p>About Us</p>
+                            <p>Returns</p> 
+                            <p>Careers</p>
+                            <p>Contact Us </p>
+                            <p>GoDaddy</p> 
+                            <p>Blog</p>
+                            <p>Investor</p> 
+                            <p>Relations</p>
+                            <p>Legal</p>
+                            <p>News</p>
+                            <p>roomTrust</p> 
+                            <p>Center</p>
+                        
+                    </div>
+                     <div>
+                        <h1>Support</h1>
+                        <p>Product Support</p>
+                        <p>Report Abuse</p>
+                        <p>Resources</p>
+                    </div>
+                     <div>
+                        <h1>About GoDaddy</h1>
+                            <p>About Us</p>
+                            <p>Returns</p> 
+                            <p>Careers</p>
+                            <p>Contact Us </p>
+                            <p>GoDaddy</p> 
+                            <p>Blog</p>
+                            <p>Investor</p> 
+                            <p>Relations</p>
+                            <p>Legal</p>
+                            <p>News</p>
+                            <p>roomTrust</p> 
+                            <p>Center</p>
+                        
+                    </div>
+                     <div>
+                        <h1>About GoDaddy</h1>
+                            <p>About Us</p>
+                            <p>Returns</p> 
+                            <p>Careers</p>
+                            <p>Contact Us </p>
+                            <p>GoDaddy</p> 
+                            <p>Blog</p>
+                            <p>Investor</p> 
+                            <p>Relations</p>
+                            <p>Legal</p>
+                            <p>News</p>
+                            <p>roomTrust</p> 
+                            <p>Center</p>
+                        
+                    </div>
+                     <div>
+                        <h1>About GoDaddy</h1>
+                            <p>About Us</p>
+                            <p>Returns</p> 
+                            <p>Careers</p>
+                            <p>Contact Us </p>
+                            <p>GoDaddy</p> 
+                            <p>Blog</p>
+                            <p>Investor</p> 
+                            <p>Relations</p>
+                            <p>Legal</p>
+                            <p>News</p>
+                            <p>roomTrust</p> 
+                            <p>Center</p>
+                        
+                    </div>
+                     <div>
+                        <h1>About GoDaddy</h1>
+                            <p>About Us</p>
+                            <p>Returns</p> 
+                            <p>Careers</p>
+                            <p>Contact Us </p>
+                            <p>GoDaddy</p> 
+                            <p>Blog</p>
+                            <p>Investor</p> 
+                            <p>Relations</p>
+                            <p>Legal</p>
+                            <p>News</p>
+                            <p>roomTrust</p> 
+                            <p>Center</p>
+                        
+                    </div>
+                </div>
+            </footer>
+    <div class="contact">
+        <button>Contact us</button>
+    </div>
+</body>
+</html>
